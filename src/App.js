@@ -1,23 +1,26 @@
-import logo from './logo.svg';
 import './App.css';
+import SettingsMenu from './SettingsMenu';
+import General from "./General"
+import Account from "./Account"
+import APIKeys from "./APIKeys";
+import Plugins from "./Plugins"
+import Home from './Home';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <BrowserRouter>
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path="settings" element={<SettingsMenu />}>
+            <Route path="general" element={<General />} />
+            <Route path="account" element={<Account />} />
+            <Route path="apikeys" element={<APIKeys />} />
+            <Route path="plugins" element={<Plugins />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
